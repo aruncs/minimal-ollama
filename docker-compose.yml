@@ -1,0 +1,16 @@
+services:
+  ollama:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ollama
+    restart: unless-stopped
+
+    ports:
+      - "11434:11434"
+
+    volumes:
+      - ${HOME}/ollama_models:/root/.ollama
+
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
